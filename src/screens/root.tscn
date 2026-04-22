@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmgsd3088j1ig"]
+
+[ext_resource type="Script" uid="uid://8vj5x4mjks6f" path="res://addons/modol/src/screens/scripts/root.gd" id="1_byeqo"]
+[ext_resource type="PackedScene" uid="uid://50psr4rc1qa0" path="res://addons/modol/src/screens/loading.tscn" id="2_u4600"]
+
+[node name="RootScreen" type="Node" node_paths=PackedStringArray("loading_screen")]
+script = ExtResource("1_byeqo")
+loading_screen = NodePath("LoadingScreen")
+
+[node name="LoadingScreen" parent="." node_paths=PackedStringArray("root_scene") instance=ExtResource("2_u4600")]
+visible = false
+root_scene = NodePath("../Scenes")
+
+[node name="Scenes" type="Node" parent="."]

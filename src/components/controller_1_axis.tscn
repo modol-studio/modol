@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1dbo643vtxer"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfdd5"]
+size = Vector2(300, 400)
+
+[node name="Controller1Axis" type="Area2D"]
+
+[node name="Edges" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tfdd5")
