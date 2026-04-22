@@ -35,6 +35,8 @@ const ERROR_NODE_IS_NOT_IN_TREE := 'Node `{n}` is not in the scene tree or has b
 const ERROR_SIGNAL_NOT_EXISTS := 'Signal name `{n}` from node `{node}` is not exists.'
 
 const ERROR_NO_KEYNAME_IN_ROOT := 'Scene keyname `{n}` is not found in RootScreen.'
+
+const ERROR_NO_KEY_IN_PROJECT_SETTING := 'Key `{n}` is not found in Project Settings'
 #endregion
 
 #region ____warning____

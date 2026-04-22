@@ -158,7 +158,7 @@ func _initialize_audio(bus_name: String, settings: String) -> void:
 	# validate project settings has parameter settings.
 	if not ProjectSettings.has_setting(settings):
 		Logging.warning(
-			'Game._initialize_audio',
+			'RootScreen._initialize_audio',
 			Throw.WARNING_NO_CONFIG_PARAMETER.format({'n': settings})
 		)
 		return
@@ -167,7 +167,7 @@ func _initialize_audio(bus_name: String, settings: String) -> void:
 	# validate the existing bus index
 	if bus == -1:
 		Logging.warning(
-			'Game._initialize_audio',
+			'RootScreen._initialize_audio',
 			Throw.WARNING_NO_BUS_CONFIG.format({'n': bus_name})
 		)
 		return
@@ -183,7 +183,7 @@ func _initialize_window_size(settings: String) -> void:
 	# validate project settings has parameter settings.
 	if not ProjectSettings.has_setting(settings):
 		Logging.warning(
-			'Game._initialize_window_size',
+			'RootScreen._initialize_window_size',
 			Throw.WARNING_NO_CONFIG_PARAMETER.format({'n': settings})
 		)
 		return
