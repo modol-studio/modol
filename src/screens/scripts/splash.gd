@@ -9,7 +9,7 @@ const PROJECT_SETTING_AUTHOR := 'modol/configurations/author'
 ## Parameter project setting to get the project version
 const PROJECT_SETTING_VERSION := 'application/config/version'
 ## Format label for footer.
-const FOOTER_LABEL := '{name} created by {author} - {version}'
+const FOOTER_LABEL := '{name} - {author} | {version}'
 
 # cache variable for node target footer label
 @onready var _footer := $Footer

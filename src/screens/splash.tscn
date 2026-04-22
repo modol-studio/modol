@@ -1,6 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://44kvy0lcfdue"]
+[gd_scene load_steps=8 format=3 uid="uid://44kvy0lcfdue"]
 
+[ext_resource type="Theme" uid="uid://ypfm17qr5fw5" path="res://src/scenes/themes/menus.tres" id="1_f5idg"]
 [ext_resource type="Script" uid="uid://bviyfbwxsb8x2" path="res://addons/modol/src/screens/scripts/splash.gd" id="1_lebcf"]
+[ext_resource type="Texture2D" uid="uid://bwlmqp2ct58vg" path="res://assets/bg/room_evening.jpg" id="3_ogk7j"]
+[ext_resource type="Texture2D" uid="uid://d3cwdsykyewnp" path="res://assets/bg/mainmenu_overlay.png" id="4_iof15"]
+[ext_resource type="Texture2D" uid="uid://bg1ixa704ingy" path="res://assets/img/main.svg" id="5_qt64g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnwkb"]
+atlas = ExtResource("5_qt64g")
+region = Rect2(0, 777, 643, 222)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3uv7y"]
 
 [node name="SplashScreen" type="Panel"]
 anchors_preset = 15
@@ -8,52 +18,105 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_f5idg")
 script = ExtResource("1_lebcf")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_ogk7j")
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0862745, 0.0862745, 0.0862745, 0.294118)
+
+[node name="Foreground" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_iof15")
+
+[node name="Title" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_left = 0.06
+anchor_top = 0.248889
+anchor_right = 0.461875
+anchor_bottom = 0.495556
+texture = SubResource("AtlasTexture_gnwkb")
+metadata/_edit_use_anchors_ = true
 
 [node name="Footer" type="Label" parent="."]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -208.0
-offset_top = -44.0
-offset_right = 208.0
-offset_bottom = -21.0
-grow_horizontal = 2
+anchors_preset = -1
+anchor_left = 0.01
+anchor_top = 0.96
+anchor_right = 0.01
+anchor_bottom = 0.987
+offset_right = 508.0
+offset_bottom = -0.300049
 grow_vertical = 0
-text = "Next Bed Femboy created by  - 0.1.1-alpha"
+text = "Next Bed Femboy created by James Boon - 0.1.1-alpha"
+metadata/_edit_use_anchors_ = true
 
 [node name="Buttons" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.5
-offset_top = 126.0
-offset_right = 46.5
-offset_bottom = 262.0
+anchors_preset = -1
+anchor_left = 0.065
+anchor_top = 0.533333
+anchor_right = 0.355
+anchor_bottom = 0.888889
+offset_top = -3.05176e-05
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 10
+metadata/_edit_use_anchors_ = true
 
 [node name="NewGame" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "New Game"
 
 [node name="LoadGame" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Continue"
 
+[node name="SupportMe" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+text = "Support"
+
 [node name="Configuration" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Config"
 
 [node name="Quit" type="Button" parent="Buttons"]
+custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "Quit"
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3uv7y")
 
 [connection signal="pressed" from="Buttons/NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="Buttons/LoadGame" to="." method="_on_load_game_pressed"]
