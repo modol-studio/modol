@@ -18,6 +18,7 @@ const PROJECT_SETTINGS := {
 	'modol/configurations/audio/bgm': 1.0,
 	'modol/configurations/audio/sfx': 1.0,
 	'modol/configurations/audio/voices': 1.0,
+	'modol/configurations/author': ''
 }
 #endregion
 
