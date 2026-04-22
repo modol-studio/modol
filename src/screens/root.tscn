@@ -1,17 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://dmgsd3088j1ig"]
+[gd_scene load_steps=4 format=3 uid="uid://dmgsd3088j1ig"]
 
 [ext_resource type="Script" uid="uid://8vj5x4mjks6f" path="res://addons/modol/src/screens/scripts/root.gd" id="1_byeqo"]
-[ext_resource type="PackedScene" uid="uid://44kvy0lcfdue" path="res://addons/modol/src/screens/splash.tscn" id="2_mq1gd"]
 [ext_resource type="PackedScene" uid="uid://50psr4rc1qa0" path="res://addons/modol/src/screens/loading.tscn" id="2_u4600"]
 [ext_resource type="PackedScene" uid="uid://cuuw4c21ua40o" path="res://addons/modol/src/components/configuration.tscn" id="4_mq1gd"]
 
 [node name="RootScreen" type="Node" node_paths=PackedStringArray("loading_screen")]
 script = ExtResource("1_byeqo")
 loading_screen = NodePath("LoadingScreen")
-scenes_current_keyname = "splash"
-scenes_count = 1
-scenes_item_1/keyname = "splash"
-scenes_item_1/resource = ExtResource("2_mq1gd")
 
 [node name="LoadingScreen" parent="." node_paths=PackedStringArray("root_scene") instance=ExtResource("2_u4600")]
 visible = false
