@@ -35,7 +35,6 @@ func set_configs() -> void:
 					}
 			))
 			ProjectSettings.set_setting(config, PROJECT_SETTINGS.get(config, null))
-			ProjectSettings.set_initial_value(config, PROJECT_SETTINGS[config])
 
 ## Unset/delete configurations
 func unset_configs() -> void:

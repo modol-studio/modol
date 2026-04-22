@@ -9,7 +9,7 @@ class_name LoadingScreen
 ## It does NOT perform asynchronous resource loading (threaded loading).
 
 ## Duration of fade transitions (seconds)
-const FADE_DURATION := 0.75
+const FADE_DURATION := 0.25
 ## Solid color with full alpha and RGB
 const COLOR_SOLID := Color.WHITE
 ## Transparent alpha color
