@@ -1,20 +1,113 @@
-[gd_scene load_steps=4 format=3 uid="uid://dmgsd3088j1ig"]
+[gd_scene load_steps=8 format=3 uid="uid://dmgsd3088j1ig"]
 
 [ext_resource type="Script" uid="uid://8vj5x4mjks6f" path="res://addons/modol/src/screens/scripts/root.gd" id="1_byeqo"]
-[ext_resource type="PackedScene" uid="uid://50psr4rc1qa0" path="res://addons/modol/src/screens/loading.tscn" id="2_u4600"]
-[ext_resource type="PackedScene" uid="uid://cuuw4c21ua40o" path="res://addons/modol/src/components/configuration.tscn" id="4_mq1gd"]
+[ext_resource type="PackedScene" uid="uid://44kvy0lcfdue" path="res://addons/modol/src/screens/splash.tscn" id="2_mq1gd"]
+[ext_resource type="PackedScene" uid="uid://b66gsfmxq5t18" path="res://src/scenes/mini_game_cashier.tscn" id="3_hpb8a"]
+[ext_resource type="PackedScene" uid="uid://yekbqfgl38hc" path="res://addons/modol/src/managers/save_or_load.tscn" id="3_u4600"]
+[ext_resource type="PackedScene" uid="uid://cuuw4c21ua40o" path="res://addons/modol/src/managers/configuration.tscn" id="4_mq1gd"]
+[ext_resource type="PackedScene" uid="uid://djpqxrs635fsa" path="res://addons/modol/src/managers/loading.tscn" id="6_pabq8"]
 
-[node name="RootScreen" type="Node" node_paths=PackedStringArray("loading_screen")]
+[sub_resource type="GDScript" id="GDScript_hpb8a"]
+resource_name = "RootScreenDebug"
+script/source = "extends CanvasLayer
+
+@onready var _option_scene := $Panel/Layout/CurrentScene/OptionScenes
+
+var _root_screen: RootScreen
+var _save_or_load_manager: SaveOrLoadManager
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	_acquire_node()
+	_refresh_visual()
+
+func _acquire_node() -> void:
+	if is_instance_valid(get_parent()):
+		_root_screen = get_parent()
+	if not is_instance_valid(_save_or_load_manager) and get_tree().has_group(SaveOrLoadManager.GROUPNAME):
+		_save_or_load_manager = get_tree().get_first_node_in_group(SaveOrLoadManager.GROUPNAME)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed('debug'):
+		visible = !visible
+
+func _refresh_visual() -> void:
+	var index = 0
+	for i in _root_screen.get_scenes_library():
+		_option_scene.add_item(i.keyname, index)
+		index += 1
+
+func _on_option_scenes_item_selected(index: int) -> void:
+	var scene = _option_scene.get_item_text(index)
+	_root_screen.scenes_current_keyname = scene
+
+func _on_force_save_pressed() -> void:
+	_save_or_load_manager.new_save.emit()
+"
+
+[node name="RootScreen" type="Node" node_paths=PackedStringArray("loading_manager") groups=["root"]]
 script = ExtResource("1_byeqo")
-loading_screen = NodePath("LoadingScreen")
+scenes_current_keyname = "splash"
+scenes_count = 2
+loading_manager = NodePath("Managers/LoadingManager")
+scenes_item_1/keyname = "splash"
+scenes_item_1/resource = ExtResource("2_mq1gd")
+scenes_item_2/keyname = "mini_game_cashier"
+scenes_item_2/resource = ExtResource("3_hpb8a")
 
-[node name="LoadingScreen" parent="." node_paths=PackedStringArray("root_scene") instance=ExtResource("2_u4600")]
+[node name="Managers" type="CanvasLayer" parent="."]
+
+[node name="Configuration" parent="Managers" instance=ExtResource("4_mq1gd")]
 visible = false
-root_scene = NodePath("../Scenes")
 
-[node name="Modal" type="CanvasLayer" parent="."]
-
-[node name="Configuration" parent="Modal" instance=ExtResource("4_mq1gd")]
+[node name="SaveOrLoadManager" parent="Managers" instance=ExtResource("3_u4600")]
 visible = false
+
+[node name="LoadingManager" parent="Managers" node_paths=PackedStringArray("root_scene") instance=ExtResource("6_pabq8")]
+root_scene = NodePath("../../Scenes")
 
 [node name="Scenes" type="Node" parent="."]
+
+[node name="Debug" type="CanvasLayer" parent="."]
+layer = 2
+visible = false
+script = SubResource("GDScript_hpb8a")
+
+[node name="Panel" type="Panel" parent="Debug"]
+custom_minimum_size = Vector2(0, 24)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="GridContainer" parent="Debug/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.04
+anchor_top = 0.0711111
+anchor_right = 0.96
+anchor_bottom = 0.924444
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CurrentScene" type="HBoxContainer" parent="Debug/Panel/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="LabelScenes" type="Label" parent="Debug/Panel/Layout/CurrentScene"]
+layout_mode = 2
+text = "Current scene : "
+
+[node name="OptionScenes" type="OptionButton" parent="Debug/Panel/Layout/CurrentScene"]
+layout_mode = 2
+
+[node name="ForceSave" type="Button" parent="Debug/Panel/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Force Save"
+
+[connection signal="item_selected" from="Debug/Panel/Layout/CurrentScene/OptionScenes" to="Debug" method="_on_option_scenes_item_selected"]
+[connection signal="pressed" from="Debug/Panel/Layout/ForceSave" to="Debug" method="_on_force_save_pressed"]
