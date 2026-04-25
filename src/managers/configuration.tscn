@@ -1,0 +1,285 @@
+[gd_scene load_steps=2 format=3 uid="uid://cuuw4c21ua40o"]
+
+[ext_resource type="Script" uid="uid://cll2f672uymat" path="res://addons/modol/src/managers/scripts/configuration.gd" id="1_hwx5w"]
+
+[node name="Configuration" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hwx5w")
+
+[node name="Wrapper" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.015
+anchor_top = 0.0266667
+anchor_right = 0.985
+anchor_bottom = 0.968889
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+metadata/_edit_use_anchors_ = true
+
+[node name="Header" type="HBoxContainer" parent="Wrapper"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Wrapper/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="Wrapper/Header"]
+layout_mode = 2
+text = "Close"
+
+[node name="Tab" type="TabContainer" parent="Wrapper"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="General" type="MarginContainer" parent="Wrapper/Tab"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_tab_index = 0
+
+[node name="Container" type="GridContainer" parent="Wrapper/Tab/General"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 2
+
+[node name="Audio" type="Label" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+text = "Audio"
+
+[node name="Dialogue" type="Label" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+text = "Dialogue"
+
+[node name="Line" type="HSeparator" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+
+[node name="Line2" type="HSeparator" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+
+[node name="AudioMasterFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/AudioMasterFieldset"]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="AudioMaster" type="HSlider" parent="Wrapper/Tab/General/Container/AudioMasterFieldset"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/AudioMasterFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/AudioMasterFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Min"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/AudioMasterFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max"
+horizontal_alignment = 2
+
+[node name="DialogueSpeedFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/DialogueSpeedFieldset"]
+layout_mode = 2
+text = "Dialogue Text Speed"
+
+[node name="DialogueSpeed" type="HSlider" parent="Wrapper/Tab/General/Container/DialogueSpeedFieldset"]
+layout_mode = 2
+min_value = 0.1
+max_value = 2.0
+step = 0.1
+value = 1.0
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/DialogueSpeedFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/DialogueSpeedFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Fast"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/DialogueSpeedFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slow"
+horizontal_alignment = 2
+
+[node name="AudioBGMFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/AudioBGMFieldset"]
+layout_mode = 2
+text = "Background Music Volume"
+
+[node name="AudioBGM" type="HSlider" parent="Wrapper/Tab/General/Container/AudioBGMFieldset"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/AudioBGMFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/AudioBGMFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Min"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/AudioBGMFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max"
+horizontal_alignment = 2
+
+[node name="DialogueOpacityFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/DialogueOpacityFieldset"]
+layout_mode = 2
+text = "Dialogue Box Opacity"
+
+[node name="DialogueOpacity" type="HSlider" parent="Wrapper/Tab/General/Container/DialogueOpacityFieldset"]
+layout_mode = 2
+max_value = 1.0
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/DialogueOpacityFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/DialogueOpacityFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Transparent"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/DialogueOpacityFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Solid"
+horizontal_alignment = 2
+
+[node name="AudioSFXFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/AudioSFXFieldset"]
+layout_mode = 2
+text = "Sound Effects Volume"
+
+[node name="AudioSFX" type="HSlider" parent="Wrapper/Tab/General/Container/AudioSFXFieldset"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/AudioSFXFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/AudioSFXFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Min"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/AudioSFXFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max"
+horizontal_alignment = 2
+
+[node name="DialogueAutoSpeedFieldset" type="VBoxContainer" parent="Wrapper/Tab/General/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/General/Container/DialogueAutoSpeedFieldset"]
+layout_mode = 2
+text = "Dialogue Auto Speed"
+
+[node name="DialogueAutoSpeed" type="HSlider" parent="Wrapper/Tab/General/Container/DialogueAutoSpeedFieldset"]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="Wrapper/Tab/General/Container/DialogueAutoSpeedFieldset"]
+layout_mode = 2
+
+[node name="Min" type="Label" parent="Wrapper/Tab/General/Container/DialogueAutoSpeedFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Instant"
+
+[node name="Max" type="Label" parent="Wrapper/Tab/General/Container/DialogueAutoSpeedFieldset/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Slow"
+horizontal_alignment = 2
+
+[node name="Graphics" type="MarginContainer" parent="Wrapper/Tab"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+metadata/_tab_index = 1
+
+[node name="Container" type="GridContainer" parent="Wrapper/Tab/Graphics"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 24
+columns = 2
+
+[node name="WindowModeFieldset" type="VBoxContainer" parent="Wrapper/Tab/Graphics/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/Graphics/Container/WindowModeFieldset"]
+layout_mode = 2
+text = "Window mode"
+
+[node name="Fullscreen" type="CheckButton" parent="Wrapper/Tab/Graphics/Container/WindowModeFieldset"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="WindowSizeFieldset" type="VBoxContainer" parent="Wrapper/Tab/Graphics/Container"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="Wrapper/Tab/Graphics/Container/WindowSizeFieldset"]
+layout_mode = 2
+text = "Window mode"
+
+[node name="WindowSize" type="OptionButton" parent="Wrapper/Tab/Graphics/Container/WindowSizeFieldset"]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "1280 x 720"
+popup/item_0/id = 0
+popup/item_1/text = "1366 x 768"
+popup/item_1/id = 1
+popup/item_2/text = "1600 x 900"
+popup/item_2/id = 2
+popup/item_3/text = "1920 x 1080"
+popup/item_3/id = 3
+
+[connection signal="pressed" from="Wrapper/Header/Close" to="." method="_on_close_pressed"]
+[connection signal="value_changed" from="Wrapper/Tab/General/Container/AudioMasterFieldset/AudioMaster" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="Wrapper/Tab/General/Container/DialogueSpeedFieldset/DialogueSpeed" to="." method="_on_speed_value_changed"]
+[connection signal="value_changed" from="Wrapper/Tab/General/Container/AudioBGMFieldset/AudioBGM" to="." method="_on_music_value_changed"]
+[connection signal="value_changed" from="Wrapper/Tab/General/Container/DialogueOpacityFieldset/DialogueOpacity" to="." method="_on_opacity_value_changed"]
+[connection signal="value_changed" from="Wrapper/Tab/General/Container/AudioSFXFieldset/AudioSFX" to="." method="_on_effects_value_changed"]
+[connection signal="toggled" from="Wrapper/Tab/Graphics/Container/WindowModeFieldset/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="item_selected" from="Wrapper/Tab/Graphics/Container/WindowSizeFieldset/WindowSize" to="." method="_on_resolutions_item_selected"]

@@ -1,0 +1,113 @@
+[gd_scene load_steps=2 format=3 uid="uid://yekbqfgl38hc"]
+
+[ext_resource type="Script" uid="uid://cnnice30epqba" path="res://addons/modol/src/managers/scripts/save_or_load.gd" id="1_thtaf"]
+
+[node name="SaveOrLoadManager" type="Panel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_thtaf")
+
+[node name="Wrapper" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02
+anchor_top = 0.0355556
+anchor_right = 0.98
+anchor_bottom = 0.96
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Header" type="HBoxContainer" parent="Wrapper"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Wrapper/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="Wrapper/Header"]
+layout_mode = 2
+text = "Close"
+
+[node name="Body" type="Panel" parent="Wrapper"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AddSave" type="Button" parent="Wrapper/Body"]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 0
+anchor_left = 0.239583
+anchor_top = 0.0766332
+anchor_right = 0.760417
+anchor_bottom = 0.115578
+offset_right = -703.0
+text = "+ New Save"
+metadata/_edit_use_anchors_ = true
+
+[node name="SaveSlot" type="ScrollContainer" parent="Wrapper/Body"]
+custom_minimum_size = Vector2(800, 600)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.239583
+anchor_top = 0.157035
+anchor_right = 0.760417
+anchor_bottom = 0.910804
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Rows" type="VBoxContainer" parent="Wrapper/Body/SaveSlot"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Modal" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(1200, 800)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Container" type="VBoxContainer" parent="Modal"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -20.0
+offset_right = 350.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="Modal/Container"]
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Modal/Container"]
+layout_mode = 2
+alignment = 1
+
+[node name="Confirm" type="Button" parent="Modal/Container/Buttons"]
+layout_mode = 2
+text = "Yes"
+
+[node name="Cancel" type="Button" parent="Modal/Container/Buttons"]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="autosave" from="." to="." method="_on_autosave"]
+[connection signal="new_save" from="." to="." method="_on_new_save"]
+[connection signal="pressed" from="Wrapper/Header/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Wrapper/Body/AddSave" to="." method="_on_new_save"]
+[connection signal="pressed" from="Modal/Container/Buttons/Cancel" to="." method="_on_cancel_pressed"]
