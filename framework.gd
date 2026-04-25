@@ -18,7 +18,11 @@ const PROJECT_SETTINGS := {
 	'modol/configurations/audio/bgm': 1.0,
 	'modol/configurations/audio/sfx': 1.0,
 	'modol/configurations/audio/voices': 1.0,
-	'modol/configurations/author': ''
+	'modol/configurations/author': '',
+	'modol/configurations/saves/directory': 'user://',
+	'modol/configurations/saves/format_file': 'savegame_{year}{month}{date}{hour}{minute}{second}',
+	'modol/configurations/saves/extension': '.sav',
+	'modol/configurations/saves/autosave': 'autosave'
 }
 #endregion
 

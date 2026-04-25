@@ -1,9 +1,8 @@
 [gd_scene load_steps=2 format=3 uid="uid://cuuw4c21ua40o"]
 
-[ext_resource type="Script" uid="uid://cll2f672uymat" path="res://addons/modol/src/components/scripts/configuration.gd" id="1_hwx5w"]
+[ext_resource type="Script" uid="uid://cll2f672uymat" path="res://addons/modol/src/managers/scripts/configuration.gd" id="1_hwx5w"]
 
 [node name="Configuration" type="Panel"]
-modulate = Color(1, 1, 1, 0)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

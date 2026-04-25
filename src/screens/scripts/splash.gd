@@ -15,6 +15,7 @@ const FOOTER_LABEL := '{name} - {author} | {version}'
 @onready var _footer := $Footer
 
 var _configuration: Configuration
+var _save_or_load_manager: SaveOrLoadManager
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,7 +30,9 @@ func _on_new_game_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_load_game_pressed() -> void:
-	pass # Replace with function body.
+	if is_instance_valid(_save_or_load_manager):
+		_save_or_load_manager.is_load = true
+		_save_or_load_manager.shown()
 
 func _on_configuration_pressed() -> void:
 	_configuration.shown()
@@ -40,6 +43,8 @@ func _on_quit_pressed() -> void:
 func _acquire_node_from_group() -> void:
 	if get_tree().has_group(Configuration.GROUPNAME):
 		_configuration = get_tree().get_first_node_in_group(Configuration.GROUPNAME)
+	if get_tree().has_group(SaveOrLoadManager.GROUPNAME):
+		_save_or_load_manager = get_tree().get_first_node_in_group(SaveOrLoadManager.GROUPNAME)
 
 # local helper method to get the string information from project settings based on it's parameter
 #

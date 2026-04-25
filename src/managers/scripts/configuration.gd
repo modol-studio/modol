@@ -157,7 +157,7 @@ func _toggle_config(state: bool) -> void:
 		await tween.get_tween().finished
 	
 	if is_instance_valid(get_parent()):
-		print(get_parent())
+
 		get_parent().visible = state
 #endregion
 

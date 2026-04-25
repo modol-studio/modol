@@ -46,7 +46,6 @@ const CONFIG_COLLECTIONS := {
 }
 
 ## Target [LoadingScreen] node
-@export var loading_screen: LoadingScreen
 @export_group('Scenes', 'scenes_')
 @export var scenes_current_keyname: String:
 	set(n):
@@ -61,6 +60,8 @@ const CONFIG_COLLECTIONS := {
 			_scenes_library, scenes_count, _factory_collections_scenes_library
 		)
 		notify_property_list_changed()
+
+@export var loading_manager: LoadingManager
 
 ## Internal storage of scene library.
 ##
@@ -123,9 +124,13 @@ func _ready() -> void:
 	_initialize_audio(BGM_BUS, CONFIG_COLLECTIONS.audio_bgm)
 	_initialize_audio(SFX_BUS, CONFIG_COLLECTIONS.audio_sfx)
 	_initialize_window_size(CONFIG_COLLECTIONS.window_size)
+	call_deferred('_update_scene_transition', scenes_current_keyname)
+
+func go_to_previous_scene() -> void:
+	scenes_current_keyname = _previous_scenes_keyname
 
 func _update_scene_transition(scene_keyname: String) -> void:
-	if is_instance_valid(loading_screen):
+	if is_instance_valid(loading_manager) and loading_manager.is_inside_tree():
 		var scene: PackedScene
 		# iterate through the scenes library to find match scene keyname and keyname and check resource
 		for n in _scenes_library:
@@ -140,7 +145,7 @@ func _update_scene_transition(scene_keyname: String) -> void:
 			)
 			return
 		# update to loading screen
-		loading_screen.start.emit(scene)
+		loading_manager.transition.emit(scene)
 
 # helper method to set the collections scenes library for adapting properties
 func _factory_collections_scenes_library() -> Dictionary:
@@ -148,6 +153,9 @@ func _factory_collections_scenes_library() -> Dictionary:
 		'keyname' : '',
 		'resource': null
 	}
+
+func get_scenes_library() -> Array[Dictionary]:
+	return _scenes_library.duplicate()
 
 # helper method to initialize audio settings
 #
