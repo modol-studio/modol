@@ -140,6 +140,7 @@ func advance_time_minutes_phase(val: int) -> void:
 	# Convert excess minutes to hours and advance time accordingly.
 	if hour > 0:
 		advance_time_hour_phase(time_hour + hour)
+
 ## Advances the time by hours.
 ##
 ## Parameter:
@@ -160,8 +161,9 @@ func advance_time_hour_phase(val: int) -> void:
 ##
 ## Return:
 ## - String representation of the current time phase.
-func get_time_string(casual := false) -> String:
-	match time:
+func get_time_string(casual := false, n = null) -> String:
+	var check = time if n == null else int(n)
+	match check:
 		TimePhase.DAWN:
 			return 'dawn' if not casual else 'morning'
 		TimePhase.NOON:
@@ -172,3 +174,29 @@ func get_time_string(casual := false) -> String:
 			return 'evening' if not casual else 'night'
 	return ''
 #endregion
+
+func saves() -> Dictionary:
+	return {
+		'in_game_time': time,
+		'in_game_time_hour': time_hour,
+		'in_game_time_minutes': time_minute,
+		'in_game_day': day,
+		'in_game_currency': currency,
+		'flag': flag,
+		'action_points': action_points,
+		'max_action_points': max_action_points,
+		'custom_data': custom_data
+	}
+
+func read_saves(data: Dictionary) -> Dictionary:
+	return {
+		'in_game_time': get_time_string(false, data.get('in_game_time', null)),
+		'in_game_time_hour': time_hour,
+		'in_game_time_minutes': time_minute,
+		'in_game_day': day,
+		'in_game_currency': currency,
+		'flag': flag,
+		'action_points': action_points,
+		'max_action_points': max_action_points,
+		'custom_data': custom_data
+	}

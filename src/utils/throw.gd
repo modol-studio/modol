@@ -37,6 +37,8 @@ const ERROR_SIGNAL_NOT_EXISTS := 'Signal name `{n}` from node `{node}` is not ex
 const ERROR_NO_KEYNAME_IN_ROOT := 'Scene keyname `{n}` is not found in RootScreen.'
 
 const ERROR_NO_KEY_IN_PROJECT_SETTING := 'Key `{n}` is not found in Project Settings'
+
+const ERROR_NO_PACKED_SCENE := 'No packed scene is received'
 #endregion
 
 #region ____warning____
