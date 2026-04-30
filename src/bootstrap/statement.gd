@@ -189,14 +189,11 @@ func saves() -> Dictionary:
 	}
 
 func read_saves(data: Dictionary) -> Dictionary:
-	return {
-		'in_game_time': get_time_string(false, data.get('in_game_time', null)),
-		'in_game_time_hour': time_hour,
-		'in_game_time_minutes': time_minute,
-		'in_game_day': day,
-		'in_game_currency': currency,
-		'flag': flag,
-		'action_points': action_points,
-		'max_action_points': max_action_points,
-		'custom_data': custom_data
-	}
+	data['in_game_time']         = get_time_string(false, data.get('in_game_time', null)).to_upper()
+	data['in_game_time_hour']    = '%d' % int(data.get('in_game_time_hour', 0))
+	data['in_game_time_minutes'] = '%d' % int(data.get('in_game_time_minutes', 0))
+	data['in_game_day']          = '%d' % int(data.get('in_game_day', 0))
+	data['in_game_currency']     = '%d' % int(data.get('in_game_currency', 0))
+	data['action_points']        = '%d' % int(data.get('action_points', 0))
+	data['max_action_points']    = '%d' % int(data.get('max_action_points', 0))
+	return data

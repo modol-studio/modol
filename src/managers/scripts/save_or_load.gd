@@ -48,6 +48,10 @@ const SAVE_MODAL_CONFIRM := 'Overwrite'
 const LOAD_MODAL_CONFIRM := 'Load Save'
 ## Confirm button label for delete.
 const CLEAR_MODAL_CONFIRM := 'Clear Save'
+## Information save successfull
+const SAVE_SUCCESS := 'Save success'
+## Information autosave successfull
+const AUTOSAVE_SUCCESS := 'Autosave success'
 #endregion
 
 ## Supported save slot actions.
@@ -75,6 +79,7 @@ signal autosave
 @onready var _modal_confirm := $Modal/Container/Buttons/Confirm
 ## Button used to create a new save.
 @onready var _add_save := $Wrapper/Body/AddSave
+## Title header ot the save or load manager
 @onready var _header_title := $Wrapper/Header/Title
 
 ## Cached currently selected save slot data.
@@ -104,6 +109,7 @@ func _ready() -> void:
 		_header_title.text = HEADER_TITLE_LABEL.format({
 			'name': ProjectSettings.get_setting('application/config/name')
 		})
+	call_deferred('acquire_managers')
 #endregion
 
 #region ____helper and utilities methods____
@@ -174,10 +180,7 @@ func _factory_button_load_overwrite_or_clear(type: Actions, data: Dictionary) ->
 ## - PanelContainer representing one save slot row.
 func _factory_row_save_slots(save: Dictionary) -> PanelContainer:
 	if not save.is_empty():
-		save['in_game_time']     = Statement.get_time_string(false, save['in_game_time']).to_upper()
-		save['in_game_day']      = '%d' % int(save['in_game_day'])
-		save['in_game_currency'] = '%d' % int(save['in_game_currency'])
-		save['action_points']    = '%d' % int(save['action_points'])
+		save = Statement.read_saves(save)
 		var wrapper   := PanelContainer.new()
 		var container := HBoxContainer.new()
 		var btn_lists := VBoxContainer.new()
@@ -423,6 +426,7 @@ func _on_new_save() -> void:
 	if _create_save_file:
 		# condition when save file is success
 		hide()
+		get_notification_manager().push_notification_text.emit(SAVE_SUCCESS)
 	else:
 		pass # condition when save file is failed
 
@@ -435,6 +439,7 @@ func _on_autosave() -> void:
 	if _create_autosave:
 		# condition when save file is success
 		hide()
+		get_notification_manager().push_notification_text.emit(AUTOSAVE_SUCCESS)
 	else:
 		pass # condition when save file is failed
 
