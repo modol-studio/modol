@@ -1,26 +1,24 @@
-extends Panel
-class_name Configuration
+extends PersistenceManager
+class_name ConfigurationManager
 
-## Configuration
+## Configuration Manager
 ##
-## Loads stored ProjectSettings into the corresponding UI controls.
-## Optimized for readability, scalability, and maintainability.
+## Manages runtime configuration values for display, dialogue,
+## and audio settings. Loads values from ProjectSettings into UI
+## controls and persists user changes back into ProjectSettings.
+##
+## Inherits PersistenceManager for transition visibility handling.
 
 enum WindowSize {HD, WXGA, HDP, FHD}
 
 #region ____ Constants ____
-const GROUPNAME := 'configuration'
+## Group name used for tree-wide lookup.
+const GROUPNAME := 'configuration_manager'
 
-## Duration of fade transitions (seconds)
-const FADE_DURATION := 0.75
-## Solid color with full alpha and RGB
-const COLOR_SOLID := Color.WHITE
-## Transparent alpha color
-const COLOR_ALPHA := Color(1, 1, 1, 0)
-
+## Window title format.
 const TITLE_LABEL := '{name} - Configuration'
 
-# Maps friendly keys to their actual ProjectSettings paths
+## Maps friendly keys to ProjectSettings paths.
 const CONFIGURATIONS := {
 	'dialogue_text_speed' : 'modol/configurations/dialogue/text_speed',
 	'dialogue_box_opacity': 'modol/configurations/dialogue/box_opacity',
@@ -28,11 +26,10 @@ const CONFIGURATIONS := {
 	'display_window_mode' : 'display/window/size/mode',
 	'audio_master'        : 'modol/configurations/audio/master',
 	'audio_bgm'           : 'modol/configurations/audio/bgm',
-	'audio_sfx'           : 'modol/configurations/audio/sfx',
+	'audio_sfx'           : 'modol/configurations/audio/sfx'
 }
 
-# Defines which UI control corresponds to each configuration key. This avoids repeating node path
-# lookups everywhere.
+## Maps configuration keys to UI control paths.
 const UI_PATHS := {
 	'dialogue_text_speed' : 'Wrapper/Tab/General/Container/DialogueSpeedFieldset/DialogueSpeed',
 	'dialogue_box_opacity': 'Wrapper/Tab/General/Container/DialogueOpacityFieldset/DialogueOpacity',
@@ -43,16 +40,23 @@ const UI_PATHS := {
 	'display_window_size' : 'Wrapper/Tab/Graphics/Container/WindowSizeFieldset/WindowSize'
 }
 
-# Converts resolution Vector2i → enum (for dropdown UI)
+## Resolution lookup.
 const RESOLUTIONS := {
-	Vector2i(1280, 720) : WindowSize.HD,
-	Vector2i(1366, 768) : WindowSize.WXGA,
-	Vector2i(1600, 900) : WindowSize.HDP,
-	Vector2i(1920, 1080): WindowSize.FHD
+	Vector2i(1280,720): WindowSize.HD,
+	Vector2i(1366,768): WindowSize.WXGA,
+	Vector2i(1600,900): WindowSize.HDP,
+	Vector2i(1920,1080): WindowSize.FHD
 }
 
-const INFO_LOG := 'Set configuration {key} with value {value}'
+## Reverse lookup for applying selected index.
+const RESOLUTION_LIST := [
+	Vector2i(1280,720),
+	Vector2i(1366,768),
+	Vector2i(1600,900),
+	Vector2i(1920,1080)
+]
 #endregion
+
 
 @export var master_bus_name := 'Master'
 @export var bgm_bus_name := 'BGM'
@@ -60,202 +64,226 @@ const INFO_LOG := 'Set configuration {key} with value {value}'
 
 @onready var _title_label := $Wrapper/Header/Title
 
-# -------------------------------------------------------------------
-# VARIABLES
-# -------------------------------------------------------------------
 var _window_sizes: WindowSize
-var _master_bus_index: int
-var _bgm_bus_index: int
-var _sfx_bus_index:int
+
+var _master_bus_index := -1
+var _bgm_bus_index := -1
+var _sfx_bus_index := -1
+
 
 #region ____ Engine Lifecycles ____
 func _init() -> void:
 	if not is_in_group(GROUPNAME):
 		add_to_group(GROUPNAME)
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	# Apply all settings when panel becomes ready
-	for key in CONFIGURATIONS.keys():
-		_apply_setting(key)
-	
 	_title_label.text = TITLE_LABEL.format({
-		'name': ProjectSettings.get_setting('application/config/name')
+		'name': ProjectSettings.get_setting(
+			'application/config/name',
+			'Application'
+		)
 	})
 	
 	_master_bus_index = AudioServer.get_bus_index(master_bus_name)
 	_bgm_bus_index    = AudioServer.get_bus_index(bgm_bus_name)
 	_sfx_bus_index    = AudioServer.get_bus_index(sfx_bus_name)
+	
+	for key in CONFIGURATIONS.keys():
+		_apply_setting(key)
 #endregion
 
+
 #region ____ Helper methods ____
-# Reads ProjectSettings for the given key and applies the value to the corresponding UI node.
-# Each key may have special handling depending on its type (slider, checkbox, option button).
+## Applies a ProjectSettings value into its mapped UI control.
+##
+## Parameter:
+## - key -> Configuration key identifier.
 func _apply_setting(key: String) -> void:
+	if not CONFIGURATIONS.has(key):
+		Logging.error(
+			'Configuration._apply_setting',
+			Throw.ERROR_PARAMETER_INVALID.format({'n': 'key', 'type': 'String'})
+		)
+		return
+	# set reference configuration key parameter
 	var setting_path: String = CONFIGURATIONS[key]
-	
+	# check if project settings has parameter
 	if not ProjectSettings.has_setting(setting_path):
 		Logging.error(
 			'Configuration._apply_setting',
 			Throw.ERROR_NO_KEY_IN_PROJECT_SETTING.format({'n': setting_path})
 		)
 		return
-	
+	# set reference value setting and ui node on the configuration
 	var value = ProjectSettings.get_setting(setting_path)
-	var node  = _get_node(UI_PATHS[key])
-	match key:
-		'display_window_mode':
-			# Special handling: toggle fullscreen checkbox
-			node.button_pressed = (value == DisplayServer.WINDOW_MODE_FULLSCREEN)
-		
-		'display_window_size':
-			# Special handling: resolution dropdown
-			if value in RESOLUTIONS:
-				_window_sizes = RESOLUTIONS[value]
-				node.selected = int(_window_sizes)
-				
-		_:
-			# General handling: apply numeric values (sliders, spinboxes)
-			node = _get_node(UI_PATHS.get(key, ''))
-			if is_instance_valid(node):
+	var node  = _get_node(UI_PATHS.get(key,''))
+	# make sure the instance is valid
+	if is_instance_valid(node):
+		match key:
+			'display_window_mode':
+				node.button_pressed = (
+					value == DisplayServer.WINDOW_MODE_FULLSCREEN
+				)
+			'display_window_size':
+				if value in RESOLUTIONS:
+					_window_sizes = RESOLUTIONS[value]
+					node.selected = int(_window_sizes)
+			_:
 				if node is HSlider:
 					node.value = value
 
-# Safely fetches a node by relative path from this Panel, and eturns `null` if the path is empty/invalid.
+## Safely fetches node from relative path.
+##
+## Parameter:
+## - path -> Relative node path.
+##
+## Return:
+## - Node or null.
 func _get_node(path: String) -> Node:
-	if path.is_empty(): return null
+	if path.is_empty():
+		return null
 	return get_node_or_null(path)
+
+## Persists a configuration setting and logs the update.
+##
+## Parameters:
+## - key -> Configuration dictionary key.
+## - value -> Value to store.
+## - label -> Human-readable log value.
+func _save_setting(key: String, value, label: String) -> void:
+	
+	if not CONFIGURATIONS.has(key):
+		return
+
+	ProjectSettings.set_setting(
+		CONFIGURATIONS[key],
+		value
+	)
+
+	ProjectSettings.save()
+
 #endregion
+
 
 #region ____ Event Methods ____
-## Public method for all to open configuration overlay in the game.
+## Shows configuration overlay.
 func shown() -> void:
-	_toggle_config(true)
+	super.shown()
 
+## Hides configuration overlay.
 func hidden() -> void:
-	_toggle_config(false)
+	super.hidden()
 
-# Called when button `close_config` is pressed
+## Called when close button is pressed.
 func _on_close_pressed() -> void:
 	hidden()
-
-# An utilities method to toggle the configuration based on the parameter to shown.
-func _toggle_config(state: bool) -> void:
-	visible = true
-	var tween = Common.Tweens.new(
-		$'.'
-	).do(
-		'modulate',
-		COLOR_SOLID if state else COLOR_ALPHA,
-		FADE_DURATION
-	).on_finish(
-		func(): if not state: visible = false
-	)
-	tween.run()
-	
-	if not state:
-		await tween.get_tween().finished
-	
-	if is_instance_valid(get_parent()):
-
-		get_parent().visible = state
 #endregion
 
+
+## Handles fullscreen toggle changes.
 func _on_fullscreen_toggled(toggled_on: bool) -> void:
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if toggled_on else DisplayServer.WINDOW_MODE_WINDOWED)
-	ProjectSettings.set_setting(
-		CONFIGURATIONS.display_window_mode,
-		DisplayServer.WINDOW_MODE_FULLSCREEN if toggled_on else DisplayServer.WINDOW_MODE_WINDOWED
+
+	var mode = (
+		DisplayServer.WINDOW_MODE_FULLSCREEN
+		if toggled_on
+		else DisplayServer.WINDOW_MODE_WINDOWED
 	)
-	ProjectSettings.save()
-	
+
+	DisplayServer.window_set_mode(mode)
+
 	if not toggled_on:
-		# Update the resolutions with the size on the configuration or default viewport
 		DisplayServer.window_set_size(
-			ProjectSettings.get_setting(CONFIGURATIONS.display_window_size, Vector2i(1600, 900))
+			ProjectSettings.get_setting(
+				CONFIGURATIONS.display_window_size,
+				Vector2i(1600,900)
+			)
 		)
-	
-	Logging.info(
-		'Configuration._on_fullscreen_toggled',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.display_window_mode,
-			'value': 'fullscreen' if toggled_on else 'windowed'
-		})
+
+	_save_setting(
+		'display_window_mode',
+		mode,
+		'fullscreen' if toggled_on else 'windowed'
 	)
 
+
+## Handles window resolution selection.
 func _on_resolutions_item_selected(index: int) -> void:
-	var resolution_lists := [
-		Vector2i(1280, 720),
-		Vector2i(1366, 768),
-		Vector2i(1600, 900),
-		Vector2i(1920, 1080)
-	]
-	DisplayServer.window_set_size(resolution_lists.get(index))
-	ProjectSettings.set_setting(CONFIGURATIONS.display_window_size, resolution_lists.get(index))
-	ProjectSettings.save()
-	
-	Logging.info(
-		'Configuration._on_resolutions_item_selected',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.display_window_size,
-			'value': '(%d x %d)' % [resolution_lists.get(index).x, resolution_lists.get(index).y]
-		})
+
+	if index < 0 or index >= RESOLUTION_LIST.size():
+		return
+
+	var resolution = RESOLUTION_LIST[index]
+
+	DisplayServer.window_set_size(resolution)
+
+	_save_setting(
+		'display_window_size',
+		resolution,
+		'(%d x %d)' % [resolution.x,resolution.y]
 	)
 
+
+## Handles dialogue speed changes.
 func _on_speed_value_changed(value: float) -> void:
-	ProjectSettings.set_setting(CONFIGURATIONS.dialogue_text_speed, value)
-	ProjectSettings.save()
-	Logging.info(
-		'Configuration._on_speed_value_changed',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.dialogue_text_speed,
-			'value': '%.1f' % value
-		})
+	_save_setting(
+		'dialogue_text_speed',
+		value,
+		'%.1f' % value
 	)
 
+
+## Handles dialogue opacity changes.
 func _on_opacity_value_changed(value: float) -> void:
-	ProjectSettings.set_setting(CONFIGURATIONS.dialogue_box_opacity, value)
-	ProjectSettings.save()
-	Logging.info(
-		'Configuration._on_opacity_value_changed',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.dialogue_box_opacity,
-			'value': '%.1f' % value
-		})
+	_save_setting(
+		'dialogue_box_opacity',
+		value,
+		'%.1f' % value
 	)
 
+
+## Handles master volume changes.
 func _on_master_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(_master_bus_index, linear_to_db(value))
-	ProjectSettings.set_setting(CONFIGURATIONS.audio_master, value)
-	ProjectSettings.save()
-	Logging.info(
-		'Configuration._on_master_value_changed',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.audio_master,
-			'value': '%.1f' % value
-		})
+
+	if _master_bus_index >= 0:
+		AudioServer.set_bus_volume_db(
+			_master_bus_index,
+			linear_to_db(value)
+		)
+
+	_save_setting(
+		'audio_master',
+		value,
+		'%.1f' % value
 	)
 
+
+## Handles BGM volume changes.
 func _on_music_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(_bgm_bus_index, linear_to_db(value))
-	ProjectSettings.set_setting(CONFIGURATIONS.audio_bgm, value)
-	ProjectSettings.save()
-	Logging.info(
-		'Configuration._on_music_value_changed',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.audio_bgm,
-			'value': '%.1f' % value
-		})
+
+	if _bgm_bus_index >= 0:
+		AudioServer.set_bus_volume_db(
+			_bgm_bus_index,
+			linear_to_db(value)
+		)
+
+	_save_setting(
+		'audio_bgm',
+		value,
+		'%.1f' % value
 	)
 
+
+## Handles SFX volume changes.
 func _on_effects_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(_sfx_bus_index, linear_to_db(value))
-	ProjectSettings.set_setting(CONFIGURATIONS.audio_sfx, value)
-	ProjectSettings.save()
-	Logging.info(
-		'Configuration._on_effects_value_changed',
-		INFO_LOG.format({
-			'key'  : CONFIGURATIONS.audio_sfx,
-			'value': '%.1f' % value
-		})
+
+	if _sfx_bus_index >= 0:
+		AudioServer.set_bus_volume_db(
+			_sfx_bus_index,
+			linear_to_db(value)
+		)
+
+	_save_setting(
+		'audio_sfx',
+		value,
+		'%.1f' % value
 	)

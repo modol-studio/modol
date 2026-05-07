@@ -61,8 +61,6 @@ const CONFIG_COLLECTIONS := {
 		)
 		notify_property_list_changed()
 
-@export var loading_manager: LoadingManager
-
 ## Internal storage of scene library.
 ##
 ## Each entry contains:
@@ -76,6 +74,8 @@ var _scenes_library: Array[Dictionary] = [
 ]
 
 var _previous_scenes_keyname: String
+
+var _loading_manager: LoadingManager
 
 ## Dynamically generates property list for clickable areas.
 ##
@@ -120,17 +120,22 @@ func _set(property: StringName, value: Variant) -> bool:
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_acquire_managers()
 	_initialize_audio(MASTER_BUS, CONFIG_COLLECTIONS.audio_master)
 	_initialize_audio(BGM_BUS, CONFIG_COLLECTIONS.audio_bgm)
 	_initialize_audio(SFX_BUS, CONFIG_COLLECTIONS.audio_sfx)
 	_initialize_window_size(CONFIG_COLLECTIONS.window_size)
 	call_deferred('_update_scene_transition', scenes_current_keyname)
 
+func _acquire_managers() -> void:
+	if get_tree().has_group(LoadingManager.GROUPNAME):
+		_loading_manager = get_tree().get_first_node_in_group(LoadingManager.GROUPNAME)
+
 func go_to_previous_scene() -> void:
 	scenes_current_keyname = _previous_scenes_keyname
 
 func _update_scene_transition(scene_keyname: String) -> void:
-	if is_instance_valid(loading_manager) and loading_manager.is_inside_tree():
+	if is_instance_valid(_loading_manager) and _loading_manager.is_inside_tree():
 		var scene: PackedScene
 		# iterate through the scenes library to find match scene keyname and keyname and check resource
 		for n in _scenes_library:
@@ -145,7 +150,7 @@ func _update_scene_transition(scene_keyname: String) -> void:
 			)
 			return
 		# update to loading screen
-		loading_manager.transition.emit(scene)
+		_loading_manager.transition.emit(scene)
 
 # helper method to set the collections scenes library for adapting properties
 func _factory_collections_scenes_library() -> Dictionary:

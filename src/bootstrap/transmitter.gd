@@ -10,7 +10,9 @@ extends Node
 ## Return:
 ## - SceneTreeTimer instance.
 func delay(value: float) -> SceneTreeTimer:
-	return get_tree().create_timer(value)
+	if is_inside_tree():
+		return get_tree().create_timer(value)
+	return null
 
 ## Creates a timer with a randomized delay within a specified range.
 ##
@@ -21,7 +23,9 @@ func delay(value: float) -> SceneTreeTimer:
 ## Return:
 ## - SceneTreeTimer instance.
 func delay_range(min_value: float, max_value: float) -> SceneTreeTimer:
-	return delay(randf_range(min_value, max_value))
+	if is_inside_tree():
+		return delay(randf_range(min_value, max_value))
+	return null
 #endregion
 
 
