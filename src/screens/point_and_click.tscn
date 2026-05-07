@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://kkjxfycq8ud3"]
+
+[ext_resource type="Script" uid="uid://udsyr2wwa3jg" path="res://addons/modol/src/screens/scripts/point_and_click.gd" id="1_7q3ji"]
+
+[node name="PointAndClick" type="Node2D"]
+script = ExtResource("1_7q3ji")

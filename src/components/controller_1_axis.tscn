@@ -1,9 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://b1dbo643vtxer"]
+[gd_scene load_steps=3 format=3 uid="uid://b1dbo643vtxer"]
+
+[ext_resource type="Script" uid="uid://dg17ddsn5af48" path="res://addons/modol/src/components/scripts/controller_1_axis.gd" id="1_pl32j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tfdd5"]
 size = Vector2(300, 400)
 
 [node name="Controller1Axis" type="Area2D"]
+script = ExtResource("1_pl32j")
+metadata/_custom_type_script = "uid://dg17ddsn5af48"
 
 [node name="Edges" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_tfdd5")

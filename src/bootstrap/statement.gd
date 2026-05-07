@@ -197,3 +197,15 @@ func read_saves(data: Dictionary) -> Dictionary:
 	data['action_points']        = '%d' % int(data.get('action_points', 0))
 	data['max_action_points']    = '%d' % int(data.get('max_action_points', 0))
 	return data
+
+## Called when the node enters the scene tree.
+##
+## Establishes signal connections and initializes state broadcasting.
+func _enter_tree() -> void:
+	Transmitter.set_broadcast_idle(Statement, 'time')
+
+## Called when the node exits the scene tree.
+##
+## Removes signal connections and clears broadcast subscriptions.
+func _exit_tree() -> void:
+	Transmitter.clear_broadcast(Statement)
